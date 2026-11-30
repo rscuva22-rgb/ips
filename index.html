@@ -38,17 +38,26 @@
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
     * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); }
 
     .theater-seat {
-      border-radius: 10px 10px 6px 6px;
-      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.3);
+      border-radius: 8px 8px 5px 5px;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.3);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
     }
-    .theater-seat:hover {
-      transform: translateY(-3px) scale(1.06);
+    @media (min-width: 640px) {
+      .theater-seat {
+        border-radius: 10px 10px 6px 6px;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.3);
+      }
+      .theater-seat:hover {
+        transform: translateY(-3px) scale(1.06);
+      }
     }
     .theater-seat:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
     .stage-arc {
       border-radius: 50% 50% 12px 12px / 22px 22px 6px 6px;
@@ -170,25 +179,25 @@
     </div>
 
     <!-- Center Showcase Card -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800/90 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-2xl shadow-sky-950/40 animate-fade-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-14">
+      <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800/90 rounded-3xl sm:rounded-[2rem] p-5 sm:p-10 lg:p-12 shadow-2xl shadow-sky-950/40 animate-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
 
           <!-- Left Column: Uploaded Institute Photo / Logo Showcase -->
           <div class="lg:col-span-5 flex flex-col items-center text-center">
             <div class="relative group">
               <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-sky-500 via-teal-400 to-indigo-500 opacity-35 blur-lg group-hover:opacity-60 transition-opacity duration-500"></div>
-              <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-[1.75rem] bg-white p-4 flex items-center justify-center shadow-2xl border-2 border-sky-400/50 animate-float overflow-hidden">
+              <div class="relative w-40 h-40 sm:w-64 sm:h-64 rounded-2xl sm:rounded-[1.75rem] bg-white p-3 sm:p-4 flex items-center justify-center shadow-2xl border-2 border-sky-400/50 animate-float overflow-hidden">
                 <img
                   src="https://drive.google.com/thumbnail?id=1Cub_na6gyDxEPVFos0G1KWjK8gWKKIJ3&sz=w600"
                   alt="IPS Monaragala"
-                  class="w-full h-full object-contain rounded-2xl"
+                  class="w-full h-full object-contain rounded-xl sm:rounded-2xl"
                   onerror="this.onerror=null; this.src='https://placehold.co/400x400/0ea5e9/ffffff?text=IPS+Monaragala';"
                 >
               </div>
             </div>
 
-            <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-extrabold uppercase tracking-wider">
+            <div class="mt-4 sm:mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
               <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
               <span>Leading Accounting Academy in Uva</span>
             </div>
@@ -261,13 +270,13 @@
             <!-- Enter Booking Portal Action Buttons -->
             <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button type="button" onclick="enterBookingPortal('AAT')"
-                class="btn-shine flex-1 bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2.5 text-sm cursor-pointer">
+                class="btn-shine flex-1 bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-extrabold py-4 sm:py-3.5 px-6 rounded-2xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer active:scale-[0.98]">
                 <i data-lucide="armchair" class="w-5 h-5"></i>
                 <span>Book AAT Sheet (I, II, III)</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
               <button type="button" onclick="enterBookingPortal('CA')"
-                class="btn-shine flex-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm cursor-pointer">
+                class="btn-shine flex-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold py-4 sm:py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer active:scale-[0.98]">
                 <i data-lucide="graduation-cap" class="w-5 h-5 text-sky-400"></i>
                 <span>Book CA Sheet (I, II)</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-sky-400"></i>
@@ -288,16 +297,16 @@
   <!-- ======================================================================= -->
   <!-- MAIN SHEET BOOKING PORTAL VIEW                                          -->
   <!-- ======================================================================= -->
-  <div id="bookingPortalWrapper" class="hidden flex-1 flex flex-col">
+  <div id="bookingPortalWrapper" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
 
   <!-- Top Navigation Bar -->
   <nav class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-18 py-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-18 py-2 gap-2">
         <!-- Academy Brand -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <button type="button" onclick="showWelcomePage()" title="Back to Welcome Page"
-            class="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white/95 p-0.5 flex items-center justify-center shadow-md shadow-sky-500/20 overflow-hidden shrink-0 animate-float border border-sky-400/40 cursor-pointer">
+            class="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-white/95 p-0.5 flex items-center justify-center shadow-md shadow-sky-500/20 overflow-hidden shrink-0 animate-float border border-sky-400/40 cursor-pointer">
             <img
               src="https://drive.google.com/thumbnail?id=1Cub_na6gyDxEPVFos0G1KWjK8gWKKIJ3&sz=w256"
               alt="IPS Monaragala Logo"
@@ -305,11 +314,11 @@
               onerror="this.onerror=null; this.src='https://placehold.co/96x96/0ea5e9/ffffff?text=IPS';"
             >
           </button>
-          <div>
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight font-display uppercase">
+          <div class="truncate">
+            <h1 class="text-xs sm:text-base font-extrabold tracking-tight text-white leading-tight font-display uppercase truncate">
               IPS Monaragala
             </h1>
-            <p class="text-[11px] sm:text-xs font-semibold text-sky-400 flex flex-wrap items-center gap-1.5">
+            <p class="text-[10px] sm:text-xs font-semibold text-sky-400 flex items-center gap-1.5 truncate">
               <span>AAT &amp; CA Class Portal</span>
               <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-teal-400"></span>
               <span class="hidden md:inline text-slate-400">Bibila Rd, Hulandawa Junction, Monaragala</span>
@@ -318,16 +327,16 @@
         </div>
 
         <!-- Right Quick Controls -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button type="button" onclick="showWelcomePage()"
-            class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer">
-            <i data-lucide="home" class="w-3.5 h-3.5 text-teal-400"></i>
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <button type="button" onclick="showWelcomePage()" title="Welcome Page"
+            class="inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 p-2.5 sm:px-3 sm:py-2 rounded-xl transition-all duration-200 cursor-pointer">
+            <i data-lucide="home" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-teal-400"></i>
             <span class="hidden sm:inline">Welcome</span>
           </button>
 
           <button type="button" id="syncBtn" onclick="syncFromGoogleSheet(true)" title="Sync live bookings from Google Sheets"
-            class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer">
-            <i data-lucide="refresh-cw" id="syncIcon" class="w-3.5 h-3.5"></i>
+            class="inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 p-2.5 sm:px-3 sm:py-2 rounded-xl transition-all duration-200 cursor-pointer">
+            <i data-lucide="refresh-cw" id="syncIcon" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
             <span class="hidden md:inline" id="syncStatusText">Sync Sheet</span>
           </button>
 
@@ -344,9 +353,9 @@
             <span id="navAvailableText">80 Sheets Available</span>
           </div>
 
-          <button id="adminBtn" onclick="toggleAdminMode()" class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
-            <i data-lucide="lock" id="adminLockIcon" class="w-3.5 h-3.5 text-sky-400"></i>
-            <span id="adminBtnText">Admin</span>
+          <button id="adminBtn" onclick="toggleAdminMode()" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 p-2.5 sm:px-3 sm:py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+            <i data-lucide="lock" id="adminLockIcon" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-sky-400"></i>
+            <span id="adminBtnText" class="hidden sm:inline">Admin</span>
           </button>
         </div>
       </div>
@@ -461,23 +470,23 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
 
     <!-- Seating Chart & Sheet Reservation Form -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
       <!-- Left Column (7 cols): Curved 80-Sheet Seating Layout -->
-      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-3.5 sm:p-6 shadow-xl space-y-4 sm:space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="activeBatchBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/40">
                 AAT I &bull; Saturday
               </span>
-              <span id="activeBatchTime" class="text-xs text-slate-400 font-medium">Starts: 2027/01/09 &bull; 8:00 AM – 5:00 PM</span>
+              <span id="activeBatchTime" class="text-[11px] sm:text-xs text-slate-400 font-medium">Starts: 2027/01/09 &bull; 8:00 AM – 5:00 PM</span>
             </div>
-            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 font-display mt-1.5">
-              <i data-lucide="armchair" class="w-5 h-5 text-teal-400"></i>
+            <h3 class="text-sm sm:text-lg font-bold text-white flex items-center gap-2 font-display mt-1.5">
+              <i data-lucide="armchair" class="w-5 h-5 text-teal-400 shrink-0"></i>
               <span>Classroom Seating Plan (80 Sheets &bull; Rows A – H)</span>
             </h3>
           </div>
@@ -497,42 +506,42 @@
         </div>
 
         <!-- Live Sheet Inspector Card -->
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div id="inspectBadge" class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-extrabold flex items-center justify-center font-display text-sm">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div id="inspectBadge" class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-extrabold flex items-center justify-center font-display text-sm shrink-0">
               #1
             </div>
-            <div>
-              <div id="inspectTitle" class="font-bold text-xs sm:text-sm text-white">Sheet #1 (Row A) — Available</div>
-              <div id="inspectSubtitle" class="text-[11px] text-slate-400">Click any available sheet on the diagram to select it for booking</div>
+            <div class="min-w-0">
+              <div id="inspectTitle" class="font-bold text-xs sm:text-sm text-white truncate">Sheet #1 (Row A) — Available</div>
+              <div id="inspectSubtitle" class="text-[11px] text-slate-400 line-clamp-2">Tap any available sheet below to select it for booking</div>
             </div>
           </div>
-          <div id="inspectActionWrap"></div>
+          <div id="inspectActionWrap" class="shrink-0"></div>
         </div>
 
-        <!-- Curved Auditorium Floor Wrapper -->
-        <div class="bg-slate-950 border-2 border-slate-800 rounded-3xl p-4 sm:p-5 shadow-2xl overflow-x-auto">
-          <div class="min-w-[460px] max-w-2xl mx-auto">
+        <!-- Curved Auditorium Floor Wrapper (Responsive Mobile-First Fit) -->
+        <div class="bg-slate-950 border-2 border-slate-800 rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 shadow-2xl overflow-x-auto">
+          <div class="w-full max-w-2xl mx-auto">
 
             <!-- Curved Stage / Front Screen -->
-            <div class="mb-7 text-center">
-              <div class="stage-arc bg-gradient-to-r from-sky-900/50 via-sky-500/30 to-sky-900/50 border-t-2 border-sky-400/70 py-2.5 px-6 shadow-[0_10px_25px_-5px_rgba(56,189,248,0.25)]">
-                <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sky-300 flex items-center justify-center gap-2 font-display">
-                  <i data-lucide="monitor" class="w-4 h-4"></i>
+            <div class="mb-5 sm:mb-7 text-center">
+              <div class="stage-arc bg-gradient-to-r from-sky-900/50 via-sky-500/30 to-sky-900/50 border-t-2 border-sky-400/70 py-2 sm:py-2.5 px-3 sm:px-6 shadow-[0_10px_25px_-5px_rgba(56,189,248,0.25)]">
+                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-sky-300 flex items-center justify-center gap-1.5 sm:gap-2 font-display">
+                  <i data-lucide="monitor" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                   <span>STAGE &bull; LECTURER SCREEN</span>
                 </span>
               </div>
-              <span class="text-[10px] text-slate-500 mt-1.5 block">All rows face the front stage (Row A closest to stage)</span>
+              <span class="text-[10px] text-slate-500 mt-1.5 block">Tap any open sheet (Row A is closest to stage)</span>
             </div>
 
             <!-- 80 Sheets Grid Container (Rows A-H: 8 rows x 10 sheets) -->
-            <div id="classroomGrid" class="space-y-2.5"></div>
+            <div id="classroomGrid" class="space-y-1.5 sm:space-y-2.5"></div>
 
             <!-- Rear Entrance Footer -->
-            <div class="mt-6 pt-3 border-t border-dashed border-slate-800 flex items-center justify-between text-[10px] text-slate-500 uppercase font-bold tracking-wider">
-              <span>◀ Left Entrance</span>
+            <div class="mt-5 sm:mt-6 pt-3 border-t border-dashed border-slate-800 flex items-center justify-between text-[9px] sm:text-[10px] text-slate-500 uppercase font-bold tracking-wider">
+              <span>◀ Left Door</span>
               <span>Rear Wall (Row H)</span>
-              <span>Right Entrance ▶</span>
+              <span>Right Door ▶</span>
             </div>
           </div>
         </div>
@@ -540,7 +549,7 @@
 
       <!-- Right Column (5 cols): Sheet Reservation Form -->
       <section class="lg:col-span-5" id="bookingFormSection">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl sticky top-24 space-y-5">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl lg:sticky lg:top-24 space-y-4 sm:space-y-5">
           <div class="border-b border-slate-800 pb-3.5 flex items-center justify-between">
             <div>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
@@ -557,52 +566,52 @@
 
           <form id="seatBookingForm" onsubmit="handleSeatBooking(event)" class="space-y-4">
             <!-- Active Class Display (Read-only indicator) -->
-            <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-1 text-xs">
               <span class="text-slate-400">Selected Class:</span>
               <span id="formClassSummary" class="font-bold text-white">AAT I — Saturday (Starts: 2027/01/09)</span>
             </div>
 
-            <!-- 1. Name -->
+            <!-- 1. Name (text-base prevents iOS Safari zoom on input focus) -->
             <div>
-              <label for="studentName" class="block text-xs font-bold text-slate-300 mb-1">
+              <label for="studentName" class="block text-xs font-bold text-slate-300 mb-1.5">
                 1. Name <span class="text-rose-500">*</span>
               </label>
-              <input type="text" id="studentName" required placeholder="e.g. K.M. Kasun Perera"
-                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <input type="text" id="studentName" required autocomplete="name" placeholder="e.g. K.M. Kasun Perera"
+                class="w-full text-base sm:text-sm px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
             </div>
 
             <!-- 2. Sheet No -->
             <div>
-              <label for="seatSelect" class="block text-xs font-bold text-slate-300 mb-1">
+              <label for="seatSelect" class="block text-xs font-bold text-slate-300 mb-1.5">
                 2. Sheet No (#1 – #80) <span class="text-rose-500">*</span>
               </label>
               <select id="seatSelect" required onchange="handleDropdownSeatChange(this.value)"
-                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                class="w-full text-base sm:text-sm px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
               </select>
             </div>
 
             <!-- 3. Whatsapp No -->
             <div>
-              <label for="whatsappNo" class="block text-xs font-bold text-slate-300 mb-1">
+              <label for="whatsappNo" class="block text-xs font-bold text-slate-300 mb-1.5">
                 3. Whatsapp No <span class="text-rose-500">*</span>
               </label>
-              <input type="tel" id="whatsappNo" required placeholder="e.g. 077 123 4567"
+              <input type="tel" id="whatsappNo" required autocomplete="tel" placeholder="e.g. 077 123 4567"
                 inputmode="tel" pattern="[0-9+ \-]{9,15}"
-                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                class="w-full text-base sm:text-sm px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
             </div>
 
             <!-- 4. Address -->
             <div>
-              <label for="studentAddress" class="block text-xs font-bold text-slate-300 mb-1">
+              <label for="studentAddress" class="block text-xs font-bold text-slate-300 mb-1.5">
                 4. Address <span class="text-rose-500">*</span>
               </label>
-              <textarea id="studentAddress" rows="2" required placeholder="e.g. No. 45, Main Street, Bandarawela"
-                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"></textarea>
+              <textarea id="studentAddress" rows="2" required autocomplete="street-address" placeholder="e.g. No. 45, Main Street, Bandarawela"
+                class="w-full text-base sm:text-sm px-3.5 py-3 sm:py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"></textarea>
             </div>
 
             <!-- Submit Button -->
             <button type="submit" id="bookSubmitBtn"
-              class="btn-shine w-full bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 cursor-pointer text-sm">
+              class="btn-shine w-full bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-extrabold py-3.5 sm:py-3 px-4 rounded-xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base active:scale-[0.98]">
               <i data-lucide="bookmark-check" class="w-4 h-4"></i>
               <span>Confirm Sheet Reservation</span>
             </button>
@@ -712,20 +721,20 @@
           <div class="font-extrabold text-white font-display uppercase tracking-wide">IPS Monaragala</div>
           <div class="text-[11px] text-slate-400">Bibila Road, Hulandawa Junction, Monaragala</div>
         </div>
+  <!-- Mobile Sticky Bottom Quick-Book Bar (Only shown on mobile/tablet < 1024px) -->
+  <div id="mobileStickyBookBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-3.5 py-2.5 shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[10px] uppercase font-bold text-slate-400 block">Selected Sheet</span>
+        <span id="mobileBarSeatLabel" class="text-sm font-black text-sky-400 font-display truncate block">Sheet #1 (Row A)</span>
       </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
-        <a href="tel:0552276655" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition-colors font-semibold">
-          <i data-lucide="phone" class="w-3.5 h-3.5 text-sky-400"></i>
-          <span>055 227 6655</span>
-        </a>
-        <a href="tel:0713668605" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition-colors font-semibold">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>071 366 8605</span>
-        </a>
-      </div>
+      <button type="button" onclick="scrollToBookingForm()"
+        class="btn-shine shrink-0 bg-gradient-to-r from-sky-500 to-teal-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-sky-500/20 flex items-center gap-1.5 cursor-pointer active:scale-95">
+        <span>Fill Details</span>
+        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+      </button>
     </div>
-  </footer>
+  </div>
 
   </div><!-- End #bookingPortalWrapper -->
 
@@ -1112,17 +1121,36 @@
       renderClassroomGrid();
       populateSeatDropdown();
 
+      const mobileBarLabel = document.getElementById("mobileBarSeatLabel");
+
       if (selectedSeatNumber) {
         inspectSeat(selectedSeatNumber);
+        if (mobileBarLabel) {
+          mobileBarLabel.textContent = `Sheet #${selectedSeatNumber} (Row ${getRowLabelForSeat(selectedSeatNumber)})`;
+        }
       } else {
         document.getElementById("inspectBadge").textContent = "FULL";
         document.getElementById("inspectTitle").textContent = `${batch.label} — All 80 Sheets Booked`;
         document.getElementById("inspectSubtitle").textContent = "Please switch to another batch day or check back later.";
         document.getElementById("inspectActionWrap").innerHTML = "";
+        if (mobileBarLabel) {
+          mobileBarLabel.textContent = "Batch Full (0 Free)";
+        }
       }
 
       updateAdminPanel();
       if (window.lucide) window.lucide.createIcons();
+    }
+
+    function scrollToBookingForm() {
+      const formSec = document.getElementById("bookingFormSection");
+      if (formSec) {
+        formSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          const nameInput = document.getElementById("studentName");
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }, 450);
+      }
     }
 
     // =========================================================================
@@ -1164,22 +1192,22 @@
 
       for (let r = 0; r < 8; r++) {
         const rowDiv = document.createElement("div");
-        const rowInset = r < 2 ? "px-3" : r < 5 ? "px-1.5" : "px-0";
-        rowDiv.className = `animate-fade-up flex items-center justify-between gap-1.5 ${rowInset}`;
+        const rowInset = r < 2 ? "px-1.5 sm:px-3" : r < 5 ? "px-0.5 sm:px-1.5" : "px-0";
+        rowDiv.className = `animate-fade-up flex items-center justify-between gap-1 sm:gap-1.5 ${rowInset}`;
         rowDiv.style.animationDelay = `${r * 35}ms`;
 
         const leftWing = document.createElement("div");
-        leftWing.className = "flex items-center gap-1.5";
+        leftWing.className = "flex-1 grid grid-cols-5 gap-1 sm:flex sm:items-center sm:gap-1.5";
         for (let i = 0; i < 5; i++) {
           leftWing.appendChild(createSeatButton(seatCounter++, batchBookings));
         }
 
         const aisleBadge = document.createElement("div");
-        aisleBadge.className = "w-7 text-center text-[10px] font-mono font-extrabold text-slate-400 bg-slate-900 border border-slate-800 rounded-md py-1 select-none shrink-0";
+        aisleBadge.className = "w-5 sm:w-7 text-center text-[9px] sm:text-[10px] font-mono font-extrabold text-slate-400 bg-slate-900 border border-slate-800 rounded py-1 select-none shrink-0";
         aisleBadge.textContent = ROW_LETTERS[r];
 
         const rightWing = document.createElement("div");
-        rightWing.className = "flex items-center gap-1.5";
+        rightWing.className = "flex-1 grid grid-cols-5 gap-1 sm:flex sm:items-center sm:gap-1.5";
         for (let i = 0; i < 5; i++) {
           rightWing.appendChild(createSeatButton(seatCounter++, batchBookings));
         }
@@ -1197,22 +1225,22 @@
       const btn = document.createElement("button");
       btn.type = "button";
 
-      const base = "theater-seat w-9 h-10 sm:w-10 sm:h-11 text-[11px] font-bold flex flex-col items-center justify-center cursor-pointer ";
+      const base = "theater-seat w-full h-9 sm:w-10 sm:h-11 text-[10px] sm:text-[11px] font-bold flex flex-col items-center justify-center cursor-pointer ";
 
       if (booking) {
         btn.className = base + "bg-rose-950/75 border border-rose-500/50 text-rose-300 hover:bg-rose-900/75";
         if (isAdmin) {
-          const shortName = booking.name.split(" ")[0].substring(0, 5);
-          btn.innerHTML = `<span class="font-mono text-[9px] leading-none">#${seatNo}</span><span class="text-[8px] text-rose-200 truncate max-w-[34px] mt-0.5">${shortName}</span>`;
+          const shortName = booking.name.split(" ")[0].substring(0, 4);
+          btn.innerHTML = `<span class="font-mono text-[8px] sm:text-[9px] leading-none">#${seatNo}</span><span class="text-[7px] sm:text-[8px] text-rose-200 truncate max-w-[28px] sm:max-w-[34px] mt-0.5">${shortName}</span>`;
         } else {
-          btn.innerHTML = `<span class="font-mono text-[9px] leading-none">#${seatNo}</span><span class="text-[7px] uppercase tracking-tighter text-rose-400 mt-0.5">Booked</span>`;
+          btn.innerHTML = `<span class="font-mono text-[8px] sm:text-[9px] leading-none">#${seatNo}</span><span class="text-[6px] sm:text-[7px] uppercase tracking-tighter text-rose-400 mt-0.5">Full</span>`;
         }
       } else if (isSelected) {
         btn.className = base + "bg-sky-500 border-2 border-white text-slate-950 animate-selected-seat";
-        btn.innerHTML = `<span class="font-mono font-extrabold leading-none text-[10px]">#${seatNo}</span><span class="text-[7px] font-extrabold uppercase mt-0.5">Pick</span>`;
+        btn.innerHTML = `<span class="font-mono font-extrabold leading-none text-[9px] sm:text-[10px]">#${seatNo}</span><span class="text-[6px] sm:text-[7px] font-extrabold uppercase mt-0.5">Pick</span>`;
       } else {
         btn.className = base + "bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-sky-400 hover:bg-slate-700";
-        btn.innerHTML = `<span class="font-mono text-[10px] leading-none">#${seatNo}</span><span class="text-[8px] text-emerald-400 mt-0.5">Open</span>`;
+        btn.innerHTML = `<span class="font-mono text-[9px] sm:text-[10px] leading-none">#${seatNo}</span><span class="text-[7px] sm:text-[8px] text-emerald-400 mt-0.5">Open</span>`;
       }
 
       btn.onclick = () => handleSeatClick(seatNo);
@@ -1225,6 +1253,10 @@
         selectedSeatNumber = seatNo;
         const select = document.getElementById("seatSelect");
         if (select) select.value = String(seatNo);
+        const mobileBarLabel = document.getElementById("mobileBarSeatLabel");
+        if (mobileBarLabel) {
+          mobileBarLabel.textContent = `Sheet #${seatNo} (Row ${getRowLabelForSeat(seatNo)})`;
+        }
         renderClassroomGrid();
       }
       inspectSeat(seatNo);
@@ -1234,6 +1266,10 @@
       const seatNo = Number(seatStr);
       if (!seatNo) return;
       selectedSeatNumber = seatNo;
+      const mobileBarLabel = document.getElementById("mobileBarSeatLabel");
+      if (mobileBarLabel) {
+        mobileBarLabel.textContent = `Sheet #${seatNo} (Row ${getRowLabelForSeat(seatNo)})`;
+      }
       renderClassroomGrid();
       inspectSeat(seatNo);
     }
