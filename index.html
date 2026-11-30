@@ -101,38 +101,36 @@
       0%, 100% { opacity: 0.25; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(1.08); }
     }
-    @keyframes bgWatermarkDrift {
-      0% { transform: translate3d(-4%, 0, 0) rotate(-6deg); }
-      50% { transform: translate3d(4%, -14px, 0) rotate(-4deg); }
-      100% { transform: translate3d(-4%, 0, 0) rotate(-6deg); }
-    }
-    @keyframes floatEduItem {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-      33% { transform: translateY(-18px) rotate(8deg) scale(1.04); }
-      66% { transform: translateY(10px) rotate(-6deg) scale(0.98); }
+    @keyframes logoAuraPulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.98); }
+      50% { opacity: 0.72; transform: scale(1.04); }
     }
 
     .animate-float {
-      animation: floatSlow 3.2s ease-in-out infinite;
+      animation: floatSlow 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
-    .animate-bg-watermark {
-      animation: bgWatermarkDrift 18s ease-in-out infinite;
-    }
-    .animate-edu-float {
-      animation: floatEduItem 11s ease-in-out infinite;
+    .animate-logo-aura {
+      animation: logoAuraPulse 4s ease-in-out infinite;
     }
     .animate-selected-seat {
       animation: pulseSelectedSeat 1.8s infinite;
     }
     .animate-fade-up {
       opacity: 0;
-      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .animate-pop-in {
-      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .animate-ambient {
       animation: ambientGlow 6s ease-in-out infinite;
+    }
+    .card-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.16);
     }
     .marquee-track {
       display: flex;
@@ -174,57 +172,9 @@
 <body class="bg-[#060d1f] text-slate-100 min-h-screen flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
 
   <!-- ======================================================================= -->
-  <!-- ANIMATED "IPS - MONARAGALA" & FLOATING BOOKS / STUDY ITEMS BACKGROUND   -->
-  <!-- ======================================================================= -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none">
-    <!-- Drifting "IPS - Monaragala" Typographic Watermarks -->
-    <div class="absolute top-[10%] -left-10 right-0 flex justify-around opacity-[0.05] animate-bg-watermark">
-      <span class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-widest uppercase text-amber-300 whitespace-nowrap">
-        IPS - Monaragala
-      </span>
-    </div>
-    <div class="absolute top-[46%] -left-10 right-0 flex justify-around opacity-[0.045] animate-bg-watermark" style="animation-delay: -6s;">
-      <span class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-widest uppercase text-blue-300 whitespace-nowrap">
-        IPS - Monaragala &bull; AAT &amp; CA
-      </span>
-    </div>
-    <div class="absolute top-[80%] -left-10 right-0 flex justify-around opacity-[0.05] animate-bg-watermark" style="animation-delay: -12s;">
-      <span class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-widest uppercase text-amber-300 whitespace-nowrap">
-        IPS - Monaragala
-      </span>
-    </div>
-
-    <!-- Floating Books, Graduation Caps, Calculators & Study Items -->
-    <div class="absolute top-[8%] left-[6%] text-blue-400/15 animate-edu-float" style="animation-duration: 12s;">
-      <i data-lucide="book-open" class="w-11 h-11 sm:w-16 sm:h-16"></i>
-    </div>
-    <div class="absolute top-[18%] right-[8%] text-amber-400/15 animate-edu-float" style="animation-duration: 14s; animation-delay: -3s;">
-      <i data-lucide="graduation-cap" class="w-12 h-12 sm:w-20 sm:h-20"></i>
-    </div>
-    <div class="absolute top-[36%] left-[12%] text-red-400/15 animate-edu-float" style="animation-duration: 15s; animation-delay: -5s;">
-      <i data-lucide="calculator" class="w-10 h-10 sm:w-14 sm:h-14"></i>
-    </div>
-    <div class="absolute top-[42%] right-[14%] text-blue-300/15 animate-edu-float" style="animation-duration: 13s; animation-delay: -2s;">
-      <i data-lucide="library" class="w-12 h-12 sm:w-16 sm:h-16"></i>
-    </div>
-    <div class="absolute top-[62%] left-[7%] text-amber-300/15 animate-edu-float" style="animation-duration: 16s; animation-delay: -7s;">
-      <i data-lucide="notebook-pen" class="w-11 h-11 sm:w-16 sm:h-16"></i>
-    </div>
-    <div class="absolute top-[68%] right-[9%] text-amber-400/15 animate-edu-float" style="animation-duration: 11s; animation-delay: -4s;">
-      <i data-lucide="award" class="w-10 h-10 sm:w-14 sm:h-14"></i>
-    </div>
-    <div class="absolute bottom-[8%] left-[22%] text-blue-300/15 animate-edu-float" style="animation-duration: 14s; animation-delay: -8s;">
-      <i data-lucide="book-marked" class="w-10 h-10 sm:w-14 sm:h-14"></i>
-    </div>
-    <div class="absolute bottom-[10%] right-[24%] text-red-400/15 animate-edu-float" style="animation-duration: 13s; animation-delay: -1s;">
-      <i data-lucide="file-spreadsheet" class="w-10 h-10 sm:w-14 sm:h-14"></i>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
   <!-- WELCOME LANDING PAGE (IPS MONARAGALA)                                   -->
   <!-- ======================================================================= -->
-  <div id="welcomeLandingPage" class="min-h-screen flex flex-col justify-between relative overflow-hidden welcome-grid-bg bg-[#060d1f]/90">
+  <div id="welcomeLandingPage" class="min-h-screen flex flex-col justify-between relative overflow-hidden welcome-grid-bg bg-[#060d1f]">
     <!-- Ambient Background Glows (Logo Royal Blue & Gold) -->
     <div class="pointer-events-none absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl animate-ambient"></div>
     <div class="pointer-events-none absolute -bottom-32 right-1/4 w-96 h-96 rounded-full bg-amber-500/20 blur-3xl animate-ambient" style="animation-delay: 2.5s;"></div>
@@ -245,31 +195,31 @@
 
     <!-- Center Showcase Card -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
-      <div class="bg-[#0b1736]/85 backdrop-blur-xl border border-blue-800/60 rounded-[2rem] p-5 sm:p-10 lg:p-12 shadow-2xl shadow-blue-950/60 animate-fade-up">
+      <div class="bg-[#0b1736]/90 backdrop-blur-xl border border-blue-800/60 rounded-[2rem] p-5 sm:p-10 lg:p-12 shadow-2xl shadow-blue-950/60 animate-fade-up">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
 
           <!-- Left Column: Institute Photo / Logo Showcase -->
-          <div class="lg:col-span-5 flex flex-col items-center text-center">
+          <div class="lg:col-span-5 flex flex-col items-center text-center animate-fade-up" style="animation-delay: 80ms;">
             <div class="relative group">
-              <div class="absolute -inset-2.5 rounded-[2rem] bg-gradient-to-tr from-blue-600 via-amber-400 to-red-600 opacity-45 blur-lg group-hover:opacity-75 transition-opacity duration-500"></div>
+              <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-blue-600 via-amber-400 to-red-600 blur-lg animate-logo-aura group-hover:opacity-85 transition-opacity duration-500"></div>
               <div class="relative w-44 h-44 sm:w-64 sm:h-64 rounded-[1.75rem] bg-white p-3.5 sm:p-4 flex items-center justify-center shadow-2xl border-2 border-amber-400/70 animate-float overflow-hidden">
                 <img
                   src="https://drive.google.com/thumbnail?id=1Cub_na6gyDxEPVFos0G1KWjK8gWKKIJ3&sz=w600"
                   alt="IPS Monaragala"
-                  class="w-full h-full object-contain rounded-2xl"
+                  class="w-full h-full object-contain rounded-2xl transition-transform duration-500 group-hover:scale-105"
                   onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e3a8a/f59e0b?text=IPS+Monaragala';"
                 >
               </div>
             </div>
 
-            <div class="mt-4 sm:mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+            <div class="mt-4 sm:mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider shadow-sm">
               <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
               <span>Leading Accounting Academy in Uva</span>
             </div>
           </div>
 
           <!-- Right Column: Institute Details & Direct Portal Entry -->
-          <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left animate-fade-up" style="animation-delay: 160ms;">
             <div class="space-y-2.5">
               <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-amber-400 font-display">
                 Welcome To
@@ -284,7 +234,7 @@
 
             <!-- Institute Contact & Location Details Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-              <div class="bg-[#060d1f]/90 border border-blue-900/60 rounded-2xl p-4 flex items-start gap-3">
+              <div class="card-lift bg-[#060d1f]/90 border border-blue-900/60 hover:border-amber-400/40 rounded-2xl p-4 flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center shrink-0">
                   <i data-lucide="map-pin" class="w-5 h-5"></i>
                 </div>
@@ -296,7 +246,7 @@
                 </div>
               </div>
 
-              <div class="bg-[#060d1f]/90 border border-blue-900/60 rounded-2xl p-4 flex items-start gap-3">
+              <div class="card-lift bg-[#060d1f]/90 border border-blue-900/60 hover:border-amber-400/40 rounded-2xl p-4 flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0">
                   <i data-lucide="phone-call" class="w-5 h-5"></i>
                 </div>
@@ -317,15 +267,15 @@
                 <span>2026 / 2027 Class Starting Dates (8:00 AM – 5:00 PM)</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                <div class="bg-[#0b1736] border border-blue-900/60 rounded-xl px-3 py-2">
+                <div class="card-lift bg-[#0b1736] border border-blue-900/60 hover:border-amber-400/40 rounded-xl px-3 py-2">
                   <span class="text-slate-400 text-[10px] block">CA I &amp; CA II</span>
                   <strong class="text-white font-mono">2026/12/20</strong>
                 </div>
-                <div class="bg-[#0b1736] border border-blue-900/60 rounded-xl px-3 py-2">
+                <div class="card-lift bg-[#0b1736] border border-blue-900/60 hover:border-amber-400/40 rounded-xl px-3 py-2">
                   <span class="text-slate-400 text-[10px] block">AAT I (Sat / Sun)</span>
                   <strong class="text-white font-mono">2027/01/09 &amp; 10</strong>
                 </div>
-                <div class="bg-[#0b1736] border border-blue-900/60 rounded-xl px-3 py-2">
+                <div class="card-lift bg-[#0b1736] border border-blue-900/60 hover:border-amber-400/40 rounded-xl px-3 py-2">
                   <span class="text-slate-400 text-[10px] block">AAT II &amp; AAT III</span>
                   <strong class="text-white font-mono">2027/02/06</strong>
                 </div>
@@ -362,7 +312,7 @@
   <!-- ======================================================================= -->
   <!-- MAIN SHEET BOOKING PORTAL VIEW                                          -->
   <!-- ======================================================================= -->
-  <div id="bookingPortalWrapper" class="hidden relative z-10 flex-1 flex flex-col pb-20 lg:pb-0">
+  <div id="bookingPortalWrapper" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
 
   <!-- Top Navigation Bar -->
   <nav class="sticky top-0 z-40 bg-[#0b1736]/95 backdrop-blur-md border-b border-blue-900/70 shadow-lg">
@@ -486,15 +436,15 @@
 
         <!-- Active Batch Live Stats Cards -->
         <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-          <div class="bg-[#0b1736] border border-blue-900/70 rounded-2xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="card-lift bg-[#0b1736] border border-blue-900/70 rounded-2xl px-3.5 py-2.5 text-center">
             <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Sheets</span>
             <span class="text-lg sm:text-xl font-black text-white font-display">80</span>
           </div>
-          <div class="bg-emerald-950/35 border border-emerald-500/35 rounded-2xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="card-lift bg-emerald-950/35 border border-emerald-500/35 rounded-2xl px-3.5 py-2.5 text-center">
             <span class="text-[10px] uppercase font-bold text-emerald-400 block">Available</span>
             <span id="statAvailable" class="text-lg sm:text-xl font-black text-emerald-400 font-display">80</span>
           </div>
-          <div class="bg-amber-950/30 border border-amber-500/40 rounded-2xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="card-lift bg-amber-950/30 border border-amber-500/40 rounded-2xl px-3.5 py-2.5 text-center">
             <span class="text-[10px] uppercase font-bold text-amber-400 block">Booked</span>
             <span id="statBooked" class="text-lg sm:text-xl font-black text-amber-400 font-display">0</span>
           </div>
