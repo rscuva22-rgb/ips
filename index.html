@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>IPS Monaragala | AAT &amp; CA Class Sheet Booking Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    function applyTailwindConfig() {
+      if (window.tailwind) {
+        window.tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                display: ['"Space Grotesk"', 'sans-serif']
+              }
+            }
+          }
+        };
+      }
+    }
+    applyTailwindConfig();
+    window.addEventListener('load', applyTailwindConfig);
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    * { -webkit-tap-highlight-color: transparent; }
+
+    .theater-seat {
+      border-radius: 10px 10px 6px 6px;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theater-seat:hover {
+      transform: translateY(-3px) scale(1.06);
+    }
+    .theater-seat:active {
+      transform: scale(0.95);
+    }
+    .stage-arc {
+      border-radius: 50% 50% 12px 12px / 22px 22px 6px 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-arc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.25), transparent);
+      transform: translateX(-100%);
+      animation: stageShimmer 4s ease-in-out infinite;
+    }
+
+    @keyframes stageShimmer {
+      0%, 40% { transform: translateX(-100%); }
+      80%, 100% { transform: translateX(100%); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes pulseSelectedSeat {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7), inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0), inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes marqueeTicker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes ambientGlow {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.08); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+    .animate-selected-seat {
+      animation: pulseSelectedSeat 1.8s infinite;
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-pop-in {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-ambient {
+      animation: ambientGlow 6s ease-in-out infinite;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeTicker 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-shine:hover {
+      transform: translateY(-1px);
+    }
+    .btn-shine::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+    }
+    .btn-shine:hover::before {
+      left: 130%;
+    }
+    .welcome-grid-bg {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- WELCOME LANDING PAGE (IPS MONARAGALA)                                   -->
+  <!-- ======================================================================= -->
+  <div id="welcomeLandingPage" class="min-h-screen flex flex-col justify-between relative overflow-hidden welcome-grid-bg bg-slate-950">
+    <!-- Ambient Background Glows -->
+    <div class="pointer-events-none absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl animate-ambient"></div>
+    <div class="pointer-events-none absolute -bottom-32 right-1/4 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl animate-ambient" style="animation-delay: 2.5s;"></div>
+
+    <!-- Welcome Top Bar -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-bold text-sky-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>2026 / 2027 Intake Open</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="tel:0552276655" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-200 transition-colors">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>055 227 6655</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Center Showcase Card -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800/90 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-2xl shadow-sky-950/40 animate-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Column: Uploaded Institute Photo / Logo Showcase -->
+          <div class="lg:col-span-5 flex flex-col items-center text-center">
+            <div class="relative group">
+              <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-sky-500 via-teal-400 to-indigo-500 opacity-35 blur-lg group-hover:opacity-60 transition-opacity duration-500"></div>
+              <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-[1.75rem] bg-white p-4 flex items-center justify-center shadow-2xl border-2 border-sky-400/50 animate-float overflow-hidden">
+                <img
+                  src="https://drive.google.com/thumbnail?id=1Cub_na6gyDxEPVFos0G1KWjK8gWKKIJ3&sz=w600"
+                  alt="IPS Monaragala"
+                  class="w-full h-full object-contain rounded-2xl"
+                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/0ea5e9/ffffff?text=IPS+Monaragala';"
+                >
+              </div>
+            </div>
+
+            <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-extrabold uppercase tracking-wider">
+              <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+              <span>Leading Accounting Academy in Uva</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Institute Details & Direct Portal Entry -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="space-y-2.5">
+              <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-teal-400 font-display">
+                Welcome To
+              </p>
+              <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white font-display leading-tight">
+                IPS Monaragala
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Your premier center for <strong class="text-sky-300">AAT (Levels I, II, III)</strong> and <strong class="text-teal-300">CA (Levels I, II)</strong> professional accounting education in Monaragala. Reserve your classroom sheet online in seconds.
+              </p>
+            </div>
+
+            <!-- Institute Contact & Location Details Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+              <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Institute Address</span>
+                  <strong class="text-xs sm:text-sm font-bold text-white block mt-0.5 leading-snug">
+                    Bibila Road, Hulandawa Junction, Monaragala
+                  </strong>
+                </div>
+              </div>
+
+              <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone-call" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Hotline &amp; Inquiries</span>
+                  <div class="text-xs sm:text-sm font-bold text-white mt-0.5 space-y-0.5">
+                    <a href="tel:0552276655" class="block hover:text-sky-400 transition-colors">055 227 6655</a>
+                    <a href="tel:0713668605" class="block hover:text-emerald-400 transition-colors">071 366 8605</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Intake Schedule Highlights -->
+            <div class="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-4 space-y-2 text-left">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                <span>2026 / 2027 Class Starting Dates (8:00 AM – 5:00 PM)</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+                  <span class="text-slate-400 text-[10px] block">CA I &amp; CA II</span>
+                  <strong class="text-white font-mono">2026/12/20</strong>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+                  <span class="text-slate-400 text-[10px] block">AAT I (Sat / Sun)</span>
+                  <strong class="text-white font-mono">2027/01/09 &amp; 10</strong>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+                  <span class="text-slate-400 text-[10px] block">AAT II &amp; AAT III</span>
+                  <strong class="text-white font-mono">2027/02/06</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enter Booking Portal Action Buttons -->
+            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button type="button" onclick="enterBookingPortal('AAT')"
+                class="btn-shine flex-1 bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2.5 text-sm cursor-pointer">
+                <i data-lucide="armchair" class="w-5 h-5"></i>
+                <span>Book AAT Sheet (I, II, III)</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="enterBookingPortal('CA')"
+                class="btn-shine flex-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm cursor-pointer">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-sky-400"></i>
+                <span>Book CA Sheet (I, II)</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-sky-400"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome Footer Strip -->
+    <div class="relative z-10 text-center pb-6 px-4 text-xs text-slate-500">
+      &copy; 2026 IPS Monaragala &bull; Bibila Road, Hulandawa Junction, Monaragala &bull; 80 Sheets Per Class Batch
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN SHEET BOOKING PORTAL VIEW                                          -->
+  <!-- ======================================================================= -->
+  <div id="bookingPortalWrapper" class="hidden flex-1 flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18 py-2">
+        <!-- Academy Brand -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="showWelcomePage()" title="Back to Welcome Page"
+            class="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white/95 p-0.5 flex items-center justify-center shadow-md shadow-sky-500/20 overflow-hidden shrink-0 animate-float border border-sky-400/40 cursor-pointer">
+            <img
+              src="https://drive.google.com/thumbnail?id=1Cub_na6gyDxEPVFos0G1KWjK8gWKKIJ3&sz=w256"
+              alt="IPS Monaragala Logo"
+              class="w-full h-full object-contain rounded-lg"
+              onerror="this.onerror=null; this.src='https://placehold.co/96x96/0ea5e9/ffffff?text=IPS';"
+            >
+          </button>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight font-display uppercase">
+              IPS Monaragala
+            </h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-sky-400 flex flex-wrap items-center gap-1.5">
+              <span>AAT &amp; CA Class Portal</span>
+              <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              <span class="hidden md:inline text-slate-400">Bibila Rd, Hulandawa Junction, Monaragala</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Quick Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="showWelcomePage()"
+            class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer">
+            <i data-lucide="home" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span class="hidden sm:inline">Welcome</span>
+          </button>
+
+          <button type="button" id="syncBtn" onclick="syncFromGoogleSheet(true)" title="Sync live bookings from Google Sheets"
+            class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer">
+            <i data-lucide="refresh-cw" id="syncIcon" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline" id="syncStatusText">Sync Sheet</span>
+          </button>
+
+          <a href="tel:0552276655" class="hidden xl:flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span>055 227 6655 / 071 366 8605</span>
+          </a>
+
+          <div id="navAvailabilityBadge" class="hidden sm:flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span id="navAvailableText">80 Sheets Available</span>
+          </div>
+
+          <button id="adminBtn" onclick="toggleAdminMode()" class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+            <i data-lucide="lock" id="adminLockIcon" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span id="adminBtnText">Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Animated Bilingual Notice Ticker -->
+  <div class="bg-gradient-to-r from-sky-950 via-slate-900 to-sky-950 border-b border-sky-800/40 py-2.5 px-4 relative shadow-inner overflow-hidden">
+    <div class="max-w-7xl mx-auto flex items-center gap-3">
+      <div class="flex items-center gap-1.5 bg-sky-500 text-slate-950 px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider shrink-0 z-10 font-display shadow-sm">
+        <i data-lucide="bell-ring" class="w-3 h-3 animate-bounce"></i>
+        <span>නිවේදන / Notices</span>
+      </div>
+      <div class="marquee-wrapper overflow-hidden whitespace-nowrap w-full">
+        <div class="marquee-track text-xs font-medium text-sky-200">
+          <div class="flex items-center gap-10 pr-10">
+            <span>📅 <strong>CA I &amp; CA II Starting Date:</strong> 2026/12/20 (8:00 AM – 5:00 PM) — සෑම පන්තියක් සඳහාම ආසන 80 බැගින් වෙන් කර ගත හැක.</span>
+            <span>📅 <strong>AAT I Starting Dates:</strong> Saturday 2027/01/09 &amp; Sunday 2027/01/10 (8:00 AM – 5:00 PM).</span>
+            <span>📅 <strong>AAT II &amp; AAT III Starting Date:</strong> 2027/02/06 (8:00 AM – 5:00 PM • AAT III Saturday Only).</span>
+          </div>
+          <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+            <span>📅 <strong>CA I &amp; CA II Starting Date:</strong> 2026/12/20 (8:00 AM – 5:00 PM) — සෑම පන්තියක් සඳහාම ආසන 80 බැගින් වෙන් කර ගත හැක.</span>
+            <span>📅 <strong>AAT I Starting Dates:</strong> Saturday 2027/01/09 &amp; Sunday 2027/01/10 (8:00 AM – 5:00 PM).</span>
+            <span>📅 <strong>AAT II &amp; AAT III Starting Date:</strong> 2027/02/06 (8:00 AM – 5:00 PM • AAT III Saturday Only).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero & Class Batch Selector Section -->
+  <header class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-b border-slate-800 py-6 sm:py-8">
+    <!-- Ambient Decorative Glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sky-500/15 blur-3xl animate-ambient"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-teal-500/15 blur-3xl animate-ambient" style="animation-delay: 3s;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-2">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+            IPS Monaragala &bull; 2026 / 2027 Intake
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-display">
+            Select Your Class &amp; Reserve Your Sheet
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1">
+            Choose between <strong class="text-slate-200">AAT (Levels I, II, III)</strong> or <strong class="text-slate-200">CA (Levels I, II)</strong> at <strong class="text-sky-300">IPS Monaragala</strong>. Each batch accommodates <strong class="text-sky-400">80 students</strong>.
+          </p>
+          <div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
+              <span>Bibila Road, Hulandawa Junction, Monaragala</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <a href="tel:0552276655" class="hover:text-sky-300 transition-colors">055 227 6655</a>
+              <span>/</span>
+              <a href="tel:0713668605" class="hover:text-sky-300 transition-colors">071 366 8605</a>
+            </span>
+          </div>
+        </div>
+
+        <!-- Active Batch Live Stats Cards -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Sheets</span>
+            <span class="text-lg sm:text-xl font-black text-white font-display">80</span>
+          </div>
+          <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+            <span class="text-[10px] uppercase font-bold text-emerald-400 block">Available</span>
+            <span id="statAvailable" class="text-lg sm:text-xl font-black text-emerald-400 font-display">80</span>
+          </div>
+          <div class="bg-sky-950/30 border border-sky-500/30 rounded-2xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+            <span class="text-[10px] uppercase font-bold text-sky-400 block">Booked</span>
+            <span id="statBooked" class="text-lg sm:text-xl font-black text-sky-400 font-display">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Main Course Stream Switcher (1. AAT vs 2. CA) -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4 text-sky-400"></i>
+            Step 1: Choose Main Course
+          </span>
+          <div class="grid grid-cols-2 gap-2.5 sm:w-96">
+            <button type="button" id="streamBtnAAT" onclick="switchMainStream('AAT')"
+              class="py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all duration-200 cursor-pointer bg-sky-500 text-slate-950 border-sky-400 shadow-lg shadow-sky-500/20">
+              <span>1. AAT Classes</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/20 font-bold">I, II, III</span>
+            </button>
+            <button type="button" id="streamBtnCA" onclick="switchMainStream('CA')"
+              class="py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all duration-200 cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800">
+              <span>2. CA Classes</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">I, II</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Level & Day Schedule Pills -->
+        <div class="pt-2 border-t border-slate-800/80">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-teal-400"></i>
+            Step 2: Choose Level &amp; Class Day
+          </div>
+          <div id="subBatchContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Seating Chart & Sheet Reservation Form -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column (7 cols): Curved 80-Sheet Seating Layout -->
+      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="activeBatchBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                AAT I &bull; Saturday
+              </span>
+              <span id="activeBatchTime" class="text-xs text-slate-400 font-medium">Starts: 2027/01/09 &bull; 8:00 AM – 5:00 PM</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 font-display mt-1.5">
+              <i data-lucide="armchair" class="w-5 h-5 text-teal-400"></i>
+              <span>Classroom Seating Plan (80 Sheets &bull; Rows A – H)</span>
+            </h3>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+            <span class="flex items-center gap-1.5 text-slate-300">
+              <span class="w-3.5 h-3.5 rounded bg-slate-800 border border-slate-600 inline-block"></span> Available
+            </span>
+            <span class="flex items-center gap-1.5 text-sky-300">
+              <span class="w-3.5 h-3.5 rounded bg-sky-500 border border-sky-300 inline-block"></span> Selected
+            </span>
+            <span class="flex items-center gap-1.5 text-rose-300">
+              <span class="w-3.5 h-3.5 rounded bg-rose-950/80 border border-rose-500/60 inline-block"></span> Booked
+            </span>
+          </div>
+        </div>
+
+        <!-- Live Sheet Inspector Card -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="inspectBadge" class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-extrabold flex items-center justify-center font-display text-sm">
+              #1
+            </div>
+            <div>
+              <div id="inspectTitle" class="font-bold text-xs sm:text-sm text-white">Sheet #1 (Row A) — Available</div>
+              <div id="inspectSubtitle" class="text-[11px] text-slate-400">Click any available sheet on the diagram to select it for booking</div>
+            </div>
+          </div>
+          <div id="inspectActionWrap"></div>
+        </div>
+
+        <!-- Curved Auditorium Floor Wrapper -->
+        <div class="bg-slate-950 border-2 border-slate-800 rounded-3xl p-4 sm:p-5 shadow-2xl overflow-x-auto">
+          <div class="min-w-[460px] max-w-2xl mx-auto">
+
+            <!-- Curved Stage / Front Screen -->
+            <div class="mb-7 text-center">
+              <div class="stage-arc bg-gradient-to-r from-sky-900/50 via-sky-500/30 to-sky-900/50 border-t-2 border-sky-400/70 py-2.5 px-6 shadow-[0_10px_25px_-5px_rgba(56,189,248,0.25)]">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sky-300 flex items-center justify-center gap-2 font-display">
+                  <i data-lucide="monitor" class="w-4 h-4"></i>
+                  <span>STAGE &bull; LECTURER SCREEN</span>
+                </span>
+              </div>
+              <span class="text-[10px] text-slate-500 mt-1.5 block">All rows face the front stage (Row A closest to stage)</span>
+            </div>
+
+            <!-- 80 Sheets Grid Container (Rows A-H: 8 rows x 10 sheets) -->
+            <div id="classroomGrid" class="space-y-2.5"></div>
+
+            <!-- Rear Entrance Footer -->
+            <div class="mt-6 pt-3 border-t border-dashed border-slate-800 flex items-center justify-between text-[10px] text-slate-500 uppercase font-bold tracking-wider">
+              <span>◀ Left Entrance</span>
+              <span>Rear Wall (Row H)</span>
+              <span>Right Entrance ▶</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column (5 cols): Sheet Reservation Form -->
+      <section class="lg:col-span-5" id="bookingFormSection">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl sticky top-24 space-y-5">
+          <div class="border-b border-slate-800 pb-3.5 flex items-center justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                <i data-lucide="ticket" class="w-3 h-3"></i>
+                Instant Reservation
+              </span>
+              <h3 class="text-lg font-bold text-white font-display">Reserve Your Sheet</h3>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-slate-400 block">Selected Batch</span>
+              <span id="formBatchDayLabel" class="text-sm font-black text-sky-400 font-display">Saturday</span>
+            </div>
+          </div>
+
+          <form id="seatBookingForm" onsubmit="handleSeatBooking(event)" class="space-y-4">
+            <!-- Active Class Display (Read-only indicator) -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Selected Class:</span>
+              <span id="formClassSummary" class="font-bold text-white">AAT I — Saturday (Starts: 2027/01/09)</span>
+            </div>
+
+            <!-- 1. Name -->
+            <div>
+              <label for="studentName" class="block text-xs font-bold text-slate-300 mb-1">
+                1. Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="studentName" required placeholder="e.g. K.M. Kasun Perera"
+                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+
+            <!-- 2. Sheet No -->
+            <div>
+              <label for="seatSelect" class="block text-xs font-bold text-slate-300 mb-1">
+                2. Sheet No (#1 – #80) <span class="text-rose-500">*</span>
+              </label>
+              <select id="seatSelect" required onchange="handleDropdownSeatChange(this.value)"
+                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </select>
+            </div>
+
+            <!-- 3. Whatsapp No -->
+            <div>
+              <label for="whatsappNo" class="block text-xs font-bold text-slate-300 mb-1">
+                3. Whatsapp No <span class="text-rose-500">*</span>
+              </label>
+              <input type="tel" id="whatsappNo" required placeholder="e.g. 077 123 4567"
+                inputmode="tel" pattern="[0-9+ \-]{9,15}"
+                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+
+            <!-- 4. Address -->
+            <div>
+              <label for="studentAddress" class="block text-xs font-bold text-slate-300 mb-1">
+                4. Address <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="studentAddress" rows="2" required placeholder="e.g. No. 45, Main Street, Bandarawela"
+                class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="bookSubmitBtn"
+              class="btn-shine w-full bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 cursor-pointer text-sm">
+              <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+              <span>Confirm Sheet Reservation</span>
+            </button>
+
+            <!-- Status / Confirmation Banner -->
+            <div id="bookingStatusBox" class="hidden rounded-2xl p-4 border text-xs space-y-2.5 animate-pop-in"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ADMIN-ONLY SECTION: Booked Student List & Controls -->
+    <section id="adminSection" class="hidden bg-slate-900 border border-sky-700/60 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+            <i data-lucide="shield-check" class="w-3 h-3"></i>
+            Admin Exclusive View
+          </span>
+          <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 font-display">
+            <span>Booked Student List &mdash; <span id="manifestBatchTitle" class="text-sky-400">AAT I — Saturday</span></span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Private student roster visible only when logged in as Admin.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="testGoogleSheetConnection()"
+            class="text-xs bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+            <span>Test Sheet Connection</span>
+          </button>
+          <button type="button" onclick="downloadExcelWorkbookTemplate()"
+            class="text-xs bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            <span>Download Excel (All 7 Tabs)</span>
+          </button>
+          <button type="button" onclick="exportBatchCSV()"
+            class="text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+          <button type="button" onclick="resetCurrentBatchBookings()"
+            class="text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Clear Batch</span>
+          </button>
+          <button type="button" onclick="toggleAdminMode()"
+            class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-xl font-bold cursor-pointer">
+            Lock Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Google Sheet Diagnostics Banner (Admin Only) -->
+      <div id="adminSyncDiagnosticBox" class="hidden rounded-2xl p-3.5 border text-xs"></div>
+
+      <!-- Admin Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Batch Capacity</div>
+          <div class="text-xl font-black text-white mt-0.5 font-display">80</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] uppercase font-bold text-sky-400">Booked Sheets</div>
+          <div id="adminBookedCount" class="text-xl font-black text-sky-400 mt-0.5 font-display">0</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] uppercase font-bold text-emerald-400">Available Sheets</div>
+          <div id="adminAvailableCount" class="text-xl font-black text-emerald-400 mt-0.5 font-display">80</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+          <div class="text-[10px] uppercase font-bold text-amber-400">Total Across All 7 Batches</div>
+          <div id="adminAllBatchesTotal" class="text-xl font-black text-amber-400 mt-0.5 font-display">0 / 560</div>
+        </div>
+      </div>
+
+      <!-- Admin Student Table -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-800">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950 text-slate-400 font-bold border-b border-slate-800">
+            <tr>
+              <th class="py-3 px-3.5">Sheet No</th>
+              <th class="py-3 px-3.5">Student Name</th>
+              <th class="py-3 px-3.5">Whatsapp No</th>
+              <th class="py-3 px-3.5">Address</th>
+              <th class="py-3 px-3.5 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="manifestTableBody" class="divide-y divide-slate-800 text-slate-300"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Institute Footer -->
+  <footer class="bg-slate-900/90 border-t border-slate-800 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://drive.google.com/thumbnail?id=1Cub_na6gyDxEPVFos0G1KWjK8gWKKIJ3&sz=w128"
+          alt="IPS Monaragala"
+          class="w-9 h-9 rounded-lg bg-white p-0.5 object-contain shrink-0"
+          onerror="this.onerror=null; this.src='https://placehold.co/72x72/0ea5e9/ffffff?text=IPS';"
+        >
+        <div>
+          <div class="font-extrabold text-white font-display uppercase tracking-wide">IPS Monaragala</div>
+          <div class="text-[11px] text-slate-400">Bibila Road, Hulandawa Junction, Monaragala</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+        <a href="tel:0552276655" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition-colors font-semibold">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>055 227 6655</span>
+        </a>
+        <a href="tel:0713668605" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition-colors font-semibold">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>071 366 8605</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  </div><!-- End #bookingPortalWrapper -->
+
+  <!-- Custom Modal Dialog (Replaces alert / confirm / prompt) -->
+  <div id="customDialogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl space-y-4 animate-pop-in">
+      <div class="flex items-center gap-3">
+        <div id="dialogIconWrap" class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+          <i data-lucide="shield" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 id="dialogTitle" class="text-sm font-extrabold text-white font-display">Admin Verification</h4>
+          <p id="dialogMessage" class="text-xs text-slate-400 mt-0.5">Enter Admin PIN to view booked students.</p>
+        </div>
+      </div>
+
+      <div id="dialogInputWrap" class="hidden">
+        <input type="password" id="dialogInput" placeholder="Enter Admin PIN (admin123)"
+          class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <p id="dialogErrorText" class="hidden text-xs text-rose-400 mt-1.5 font-semibold"></p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeCustomDialog()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="dialogConfirmBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-500 hover:bg-sky-400 text-slate-950 cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL CONFIGURATION & BATCH DEFINITIONS
+    // =========================================================================
+    const SEATS_PER_CLASS = 80;
+    const ADMIN_PIN = "admin123";
+    const STORAGE_KEY = "ips_monaragala_aat_ca_bookings_v1";
+    const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxwJ9R9ATpuc1cSMYyf8eOAYa8b_zTojTCSbTdf5oVy2Fu0SIDlV363aOIfXd84hefR/exec";
+    const ROW_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+
+    const CLASS_BATCHES = {
+      AAT: [
+        { id: "AAT_1_SAT", level: "AAT I",   day: "Saturday",      label: "AAT I — Saturday",      startDate: "2027/01/09", time: "8:00 AM – 5:00 PM" },
+        { id: "AAT_1_SUN", level: "AAT I",   day: "Sunday",        label: "AAT I — Sunday",        startDate: "2027/01/10", time: "8:00 AM – 5:00 PM" },
+        { id: "AAT_2_SAT", level: "AAT II",  day: "Saturday",      label: "AAT II — Saturday",     startDate: "2027/02/06", time: "8:00 AM – 5:00 PM" },
+        { id: "AAT_2_SUN", level: "AAT II",  day: "Sunday",        label: "AAT II — Sunday",       startDate: "2027/02/06", time: "8:00 AM – 5:00 PM" },
+        { id: "AAT_3_SAT", level: "AAT III", day: "Saturday Only", label: "AAT III — Saturday Only", startDate: "2027/02/06", time: "8:00 AM – 5:00 PM" }
+      ],
+      CA: [
+        { id: "CA_1", level: "CA I",  day: "Weekend Batch", label: "CA I",  startDate: "2026/12/20", time: "8:00 AM – 5:00 PM" },
+        { id: "CA_2", level: "CA II", day: "Weekend Batch", label: "CA II", startDate: "2026/12/20", time: "8:00 AM – 5:00 PM" }
+      ]
+    };
+
+    let activeStream = "AAT";
+    let activeBatchId = "AAT_1_SAT";
+    let selectedSeatNumber = null;
+    let isAdmin = false;
+    let allBookings = {};
+
+    function getActiveBatch() {
+      const list = CLASS_BATCHES[activeStream] || CLASS_BATCHES.AAT;
+      return list.find((b) => b.id === activeBatchId) || list[0];
+    }
+
+    function getRowLabelForSeat(seatNo) {
+      const rowIndex = Math.floor((Number(seatNo) - 1) / 10);
+      return ROW_LETTERS[rowIndex] || "A";
+    }
+
+    function loadBookings() {
+      allBookings = {
+        AAT_1_SAT: {},
+        AAT_1_SUN: {},
+        AAT_2_SAT: {},
+        AAT_2_SUN: {},
+        AAT_3_SAT: {},
+        CA_1: {},
+        CA_2: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(allBookings).forEach((key) => {
+            if (parsed[key] && typeof parsed[key] === "object") {
+              allBookings[key] = parsed[key];
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Could not read saved bookings from localStorage:", err);
+      }
+    }
+
+    function saveBookings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allBookings));
+      } catch (err) {
+        console.warn("Could not save bookings to localStorage:", err);
+      }
+    }
+
+    async function syncFromGoogleSheet(showFeedback = false) {
+      if (!GSHEET_WEBHOOK_URL) return;
+      const syncIcon = document.getElementById("syncIcon");
+      const syncText = document.getElementById("syncStatusText");
+      if (syncIcon) syncIcon.classList.add("animate-spin");
+      if (showFeedback && syncText) syncText.textContent = "Syncing...";
+
+      try {
+        const data = await callAppsScriptApi({ action: "getBookings" });
+        if (data && data.status === "success" && data.bookings) {
+          Object.keys(allBookings).forEach((batchKey) => {
+            allBookings[batchKey] = data.bookings[batchKey] || {};
+          });
+          saveBookings();
+          renderSubBatchPills();
+          refreshAllViews();
+        }
+        if (showFeedback && syncText) {
+          syncText.textContent = "Synced!";
+          setTimeout(() => {
+            syncText.textContent = "Sync Sheet";
+          }, 2000);
+        }
+      } catch (err) {
+        console.warn("Google Sheet sync error:", err);
+        if (showFeedback && syncText) {
+          syncText.textContent = "Sync Error";
+          setTimeout(() => {
+            syncText.textContent = "Sync Sheet";
+          }, 2500);
+        }
+      } finally {
+        if (syncIcon) syncIcon.classList.remove("animate-spin");
+      }
+    }
+
+    /**
+     * Calls Google Apps Script using JSONP (<script> tag injection) first so
+     * sandboxed iframes and cross-origin pages never hit CORS blocks, with a
+     * standard fetch() fallback.
+     */
+    function callAppsScriptApi(payload) {
+      const params = new URLSearchParams();
+      Object.keys(payload || {}).forEach((key) => {
+        if (payload[key] !== undefined && payload[key] !== null) {
+          params.append(key, String(payload[key]));
+        }
+      });
+      params.append("_ts", String(Date.now()));
+      const baseUrl = `${GSHEET_WEBHOOK_URL}?${params.toString()}`;
+
+      return new Promise((resolve, reject) => {
+        const cbName = "__gsheetCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        let settled = false;
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          fallbackFetch();
+        }, 8000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try {
+            delete window[cbName];
+          } catch (e) {
+            window[cbName] = undefined;
+          }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        function fallbackFetch() {
+          fetch(baseUrl, { method: "GET", redirect: "follow" })
+            .then(async (res) => {
+              const text = await res.text();
+              try {
+                resolve(JSON.parse(text));
+              } catch (parseErr) {
+                reject(new Error("Apps Script returned an HTML login/error page. Set 'Who has access' to 'Anyone' and redeploy as a New Version."));
+              }
+            })
+            .catch(() => {
+              if (payload && payload.action && payload.action !== "getBookings" && payload.action !== "ping") {
+                const img = new Image();
+                img.src = baseUrl;
+                resolve({ status: "success", beacon: true });
+              } else {
+                reject(new Error("Ensure Apps Script Web App 'Who has access' is set to 'Anyone' (New Version)."));
+              }
+            });
+        }
+
+        window[cbName] = (data) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          fallbackFetch();
+        };
+
+        script.src = `${baseUrl}&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function postToGoogleSheet(payload) {
+      if (!GSHEET_WEBHOOK_URL) return { status: "offline" };
+      const syncIcon = document.getElementById("syncIcon");
+      const syncText = document.getElementById("syncStatusText");
+      if (syncIcon) syncIcon.classList.add("animate-spin");
+      if (syncText) syncText.textContent = "Saving...";
+
+      try {
+        const result = await callAppsScriptApi(payload);
+        if (syncText) {
+          syncText.textContent = result && result.status === "success" ? "Saved!" : "Check Sheet";
+          setTimeout(() => {
+            syncText.textContent = "Sync Sheet";
+          }, 2200);
+        }
+        return result;
+      } catch (err) {
+        console.warn("Google Sheet upload error:", err);
+        if (syncText) {
+          syncText.textContent = "Sync Error";
+          setTimeout(() => {
+            syncText.textContent = "Sync Sheet";
+          }, 2500);
+        }
+        return { status: "error", message: err.message || err.toString() };
+      } finally {
+        if (syncIcon) syncIcon.classList.remove("animate-spin");
+      }
+    }
+
+    async function testGoogleSheetConnection() {
+      const diagBox = document.getElementById("adminSyncDiagnosticBox");
+      if (!diagBox) return;
+      diagBox.classList.remove("hidden", "bg-emerald-500/15", "border-emerald-500/40", "text-emerald-300", "bg-rose-500/15", "border-rose-500/40", "text-rose-300");
+      diagBox.classList.add("bg-sky-500/15", "border-sky-500/40", "text-sky-200");
+      diagBox.innerHTML = `<strong>Testing connection to Google Apps Script...</strong>`;
+
+      const res = await postToGoogleSheet({ action: "ping" });
+      diagBox.classList.remove("bg-sky-500/15", "border-sky-500/40", "text-sky-200");
+
+      if (res && res.status === "success") {
+        diagBox.classList.add("bg-emerald-500/15", "border-emerald-500/40", "text-emerald-300");
+        diagBox.innerHTML = `<strong>✓ Connected!</strong> ${escapeHtml(res.message || "Google Sheet is responding in real time.")}`;
+      } else {
+        diagBox.classList.add("bg-rose-500/15", "border-rose-500/40", "text-rose-300");
+        diagBox.innerHTML = `<strong>✕ Connection Failed:</strong> ${escapeHtml(res && res.message ? res.message : "Could not reach Google Sheet.")}<br><span class="text-[11px] text-slate-300 mt-1 block">Fix in Apps Script: 1) Paste Code.gs &rarr; 2) Run <b>setupSheets</b> &rarr; 3) Click <b>Deploy &rarr; Manage deployments &rarr; Edit (pencil) &rarr; Version: New version &rarr; Deploy</b> with Access = <b>Anyone</b>.</span>`;
+      }
+    }
+
+    // =========================================================================
+    // WELCOME PAGE & PORTAL NAVIGATION
+    // =========================================================================
+    function enterBookingPortal(stream = "AAT") {
+      const welcomeEl = document.getElementById("welcomeLandingPage");
+      const portalEl = document.getElementById("bookingPortalWrapper");
+      if (welcomeEl) welcomeEl.classList.add("hidden");
+      if (portalEl) portalEl.classList.remove("hidden");
+      switchMainStream(stream);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showWelcomePage() {
+      const welcomeEl = document.getElementById("welcomeLandingPage");
+      const portalEl = document.getElementById("bookingPortalWrapper");
+      if (portalEl) portalEl.classList.add("hidden");
+      if (welcomeEl) welcomeEl.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // STREAM & SUB-BATCH SWITCHING
+    // =========================================================================
+    function switchMainStream(stream) {
+      activeStream = stream;
+      const aatBtn = document.getElementById("streamBtnAAT");
+      const caBtn = document.getElementById("streamBtnCA");
+
+      if (stream === "AAT") {
+        aatBtn.className = "py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all duration-200 cursor-pointer bg-sky-500 text-slate-950 border-sky-400 shadow-lg shadow-sky-500/20";
+        caBtn.className = "py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all duration-200 cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800";
+        activeBatchId = CLASS_BATCHES.AAT[0].id;
+      } else {
+        caBtn.className = "py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all duration-200 cursor-pointer bg-sky-500 text-slate-950 border-sky-400 shadow-lg shadow-sky-500/20";
+        aatBtn.className = "py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all duration-200 cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800";
+        activeBatchId = CLASS_BATCHES.CA[0].id;
+      }
+
+      selectedSeatNumber = null;
+      document.getElementById("bookingStatusBox").classList.add("hidden");
+      renderSubBatchPills();
+      refreshAllViews();
+    }
+
+    function switchSubBatch(batchId) {
+      activeBatchId = batchId;
+      selectedSeatNumber = null;
+      document.getElementById("bookingStatusBox").classList.add("hidden");
+      renderSubBatchPills();
+      refreshAllViews();
+    }
+
+    function renderSubBatchPills() {
+      const container = document.getElementById("subBatchContainer");
+      container.innerHTML = "";
+      const batches = CLASS_BATCHES[activeStream];
+
+      batches.forEach((batch, idx) => {
+        const isSelected = batch.id === activeBatchId;
+        const bookedCount = Object.keys(allBookings[batch.id] || {}).length;
+        const availCount = SEATS_PER_CLASS - bookedCount;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.style.animationDelay = `${idx * 45}ms`;
+        btn.onclick = () => switchSubBatch(batch.id);
+
+        btn.className = isSelected
+          ? "animate-fade-up text-left p-3 rounded-2xl border-2 border-sky-400 bg-sky-500/15 shadow-md shadow-sky-500/15 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+          : "animate-fade-up text-left p-3 rounded-2xl border border-slate-800 bg-slate-900/90 hover:border-slate-700 hover:bg-slate-800/80 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer";
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold ${isSelected ? "text-white" : "text-slate-200"}">${batch.level}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${availCount > 0 ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-rose-500/20 text-rose-300 border border-rose-500/30"}">
+              ${availCount}/${SEATS_PER_CLASS} Free
+            </span>
+          </div>
+          <div class="text-[11px] font-semibold mt-1 ${isSelected ? "text-sky-300" : "text-slate-400"}">
+            ${batch.day}
+          </div>
+          <div class="text-[10px] font-mono mt-0.5 ${isSelected ? "text-teal-300 font-bold" : "text-slate-500"}">
+            Starts: ${batch.startDate}
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function refreshAllViews() {
+      const batch = getActiveBatch();
+      const batchBookings = allBookings[batch.id] || {};
+      const bookedCount = Object.keys(batchBookings).length;
+      const availCount = SEATS_PER_CLASS - bookedCount;
+
+      document.getElementById("statAvailable").textContent = availCount;
+      document.getElementById("statBooked").textContent = bookedCount;
+      document.getElementById("navAvailableText").textContent = `${availCount} Sheets Available`;
+      document.getElementById("activeBatchBadge").textContent = batch.label;
+      document.getElementById("activeBatchTime").textContent = `Starts: ${batch.startDate} • ${batch.time}`;
+      document.getElementById("formBatchDayLabel").textContent = batch.day;
+      document.getElementById("formClassSummary").textContent = `${batch.label} (Starts: ${batch.startDate} • ${batch.time})`;
+
+      if (!selectedSeatNumber || batchBookings[selectedSeatNumber]) {
+        selectedSeatNumber = null;
+        for (let s = 1; s <= SEATS_PER_CLASS; s++) {
+          if (!batchBookings[s]) {
+            selectedSeatNumber = s;
+            break;
+          }
+        }
+      }
+
+      renderClassroomGrid();
+      populateSeatDropdown();
+
+      if (selectedSeatNumber) {
+        inspectSeat(selectedSeatNumber);
+      } else {
+        document.getElementById("inspectBadge").textContent = "FULL";
+        document.getElementById("inspectTitle").textContent = `${batch.label} — All 80 Sheets Booked`;
+        document.getElementById("inspectSubtitle").textContent = "Please switch to another batch day or check back later.";
+        document.getElementById("inspectActionWrap").innerHTML = "";
+      }
+
+      updateAdminPanel();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // SEATING CHART RENDERING (80 SHEETS: ROWS A - H, 8 ROWS x 10 SEATS)
+    // =========================================================================
+    function populateSeatDropdown() {
+      const select = document.getElementById("seatSelect");
+      if (!select) return;
+      const batchBookings = allBookings[activeBatchId] || {};
+      select.innerHTML = "";
+
+      let hasAvailable = false;
+      for (let s = 1; s <= SEATS_PER_CLASS; s++) {
+        if (!batchBookings[s]) {
+          hasAvailable = true;
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = `Sheet #${s} (Row ${getRowLabelForSeat(s)})`;
+          if (s === selectedSeatNumber) opt.selected = true;
+          select.appendChild(opt);
+        }
+      }
+
+      if (!hasAvailable) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "All 80 Sheets Booked";
+        opt.disabled = true;
+        opt.selected = true;
+        select.appendChild(opt);
+      }
+    }
+
+    function renderClassroomGrid() {
+      const container = document.getElementById("classroomGrid");
+      container.innerHTML = "";
+      const batchBookings = allBookings[activeBatchId] || {};
+      let seatCounter = 1;
+
+      for (let r = 0; r < 8; r++) {
+        const rowDiv = document.createElement("div");
+        const rowInset = r < 2 ? "px-3" : r < 5 ? "px-1.5" : "px-0";
+        rowDiv.className = `animate-fade-up flex items-center justify-between gap-1.5 ${rowInset}`;
+        rowDiv.style.animationDelay = `${r * 35}ms`;
+
+        const leftWing = document.createElement("div");
+        leftWing.className = "flex items-center gap-1.5";
+        for (let i = 0; i < 5; i++) {
+          leftWing.appendChild(createSeatButton(seatCounter++, batchBookings));
+        }
+
+        const aisleBadge = document.createElement("div");
+        aisleBadge.className = "w-7 text-center text-[10px] font-mono font-extrabold text-slate-400 bg-slate-900 border border-slate-800 rounded-md py-1 select-none shrink-0";
+        aisleBadge.textContent = ROW_LETTERS[r];
+
+        const rightWing = document.createElement("div");
+        rightWing.className = "flex items-center gap-1.5";
+        for (let i = 0; i < 5; i++) {
+          rightWing.appendChild(createSeatButton(seatCounter++, batchBookings));
+        }
+
+        rowDiv.appendChild(leftWing);
+        rowDiv.appendChild(aisleBadge);
+        rowDiv.appendChild(rightWing);
+        container.appendChild(rowDiv);
+      }
+    }
+
+    function createSeatButton(seatNo, batchBookings) {
+      const booking = batchBookings[seatNo];
+      const isSelected = selectedSeatNumber === seatNo;
+      const btn = document.createElement("button");
+      btn.type = "button";
+
+      const base = "theater-seat w-9 h-10 sm:w-10 sm:h-11 text-[11px] font-bold flex flex-col items-center justify-center cursor-pointer ";
+
+      if (booking) {
+        btn.className = base + "bg-rose-950/75 border border-rose-500/50 text-rose-300 hover:bg-rose-900/75";
+        if (isAdmin) {
+          const shortName = booking.name.split(" ")[0].substring(0, 5);
+          btn.innerHTML = `<span class="font-mono text-[9px] leading-none">#${seatNo}</span><span class="text-[8px] text-rose-200 truncate max-w-[34px] mt-0.5">${shortName}</span>`;
+        } else {
+          btn.innerHTML = `<span class="font-mono text-[9px] leading-none">#${seatNo}</span><span class="text-[7px] uppercase tracking-tighter text-rose-400 mt-0.5">Booked</span>`;
+        }
+      } else if (isSelected) {
+        btn.className = base + "bg-sky-500 border-2 border-white text-slate-950 animate-selected-seat";
+        btn.innerHTML = `<span class="font-mono font-extrabold leading-none text-[10px]">#${seatNo}</span><span class="text-[7px] font-extrabold uppercase mt-0.5">Pick</span>`;
+      } else {
+        btn.className = base + "bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-sky-400 hover:bg-slate-700";
+        btn.innerHTML = `<span class="font-mono text-[10px] leading-none">#${seatNo}</span><span class="text-[8px] text-emerald-400 mt-0.5">Open</span>`;
+      }
+
+      btn.onclick = () => handleSeatClick(seatNo);
+      return btn;
+    }
+
+    function handleSeatClick(seatNo) {
+      const batchBookings = allBookings[activeBatchId] || {};
+      if (!batchBookings[seatNo]) {
+        selectedSeatNumber = seatNo;
+        const select = document.getElementById("seatSelect");
+        if (select) select.value = String(seatNo);
+        renderClassroomGrid();
+      }
+      inspectSeat(seatNo);
+    }
+
+    function handleDropdownSeatChange(seatStr) {
+      const seatNo = Number(seatStr);
+      if (!seatNo) return;
+      selectedSeatNumber = seatNo;
+      renderClassroomGrid();
+      inspectSeat(seatNo);
+    }
+
+    function inspectSeat(seatNo) {
+      const batchBookings = allBookings[activeBatchId] || {};
+      const booking = batchBookings[seatNo];
+      const badge = document.getElementById("inspectBadge");
+      const title = document.getElementById("inspectTitle");
+      const subtitle = document.getElementById("inspectSubtitle");
+      const actionWrap = document.getElementById("inspectActionWrap");
+      const rowLetter = getRowLabelForSeat(seatNo);
+
+      badge.textContent = `#${seatNo}`;
+
+      if (booking) {
+        badge.className = "w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 font-extrabold flex items-center justify-center font-display text-sm";
+        if (isAdmin) {
+          title.textContent = `Sheet #${seatNo} (Row ${rowLetter}) — ${booking.name}`;
+          subtitle.textContent = `WhatsApp: ${booking.whatsappNo} • Address: ${booking.address}`;
+          actionWrap.innerHTML = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">Booked</span>`;
+        } else {
+          title.textContent = `Sheet #${seatNo} (Row ${rowLetter}) — Reserved`;
+          subtitle.textContent = "This sheet is already booked. Student details are visible to Admin only.";
+          actionWrap.innerHTML = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">Booked</span>`;
+        }
+      } else {
+        badge.className = "w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-300 font-extrabold flex items-center justify-center font-display text-sm";
+        title.textContent = `Sheet #${seatNo} (Row ${rowLetter}) — Available`;
+        subtitle.textContent = "Selected in your reservation form. Complete your details to confirm.";
+        actionWrap.innerHTML = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Open</span>`;
+      }
+    }
+
+    // =========================================================================
+    // FORM SUBMISSION & WHATSAPP RECEIPT
+    // =========================================================================
+    async function handleSeatBooking(event) {
+      event.preventDefault();
+      const batch = getActiveBatch();
+      const batchBookings = allBookings[batch.id] || {};
+
+      const name = document.getElementById("studentName").value.trim();
+      const seatNo = Number(document.getElementById("seatSelect").value);
+      const whatsappNo = document.getElementById("whatsappNo").value.trim();
+      const address = document.getElementById("studentAddress").value.trim();
+
+      if (!name || !seatNo || !whatsappNo || !address) {
+        showBookingStatus("Please fill in Name, Sheet No, Whatsapp No, and Address.", "error");
+        return;
+      }
+
+      if (batchBookings[seatNo]) {
+        showBookingStatus(`Sheet #${seatNo} was just booked. Please select another sheet.`, "error");
+        refreshAllViews();
+        return;
+      }
+
+      const record = {
+        seatNo,
+        row: getRowLabelForSeat(seatNo),
+        name,
+        whatsappNo,
+        address,
+        batchId: batch.id,
+        batchLabel: batch.label,
+        bookedAt: new Date().toLocaleString()
+      };
+
+      allBookings[batch.id][seatNo] = record;
+      saveBookings();
+
+      const syncBadgeHtml = GSHEET_WEBHOOK_URL
+        ? `<div id="gsheetSyncNotice" class="text-[11px] text-sky-300 flex items-center gap-1.5">
+             <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
+             <span>Uploading reservation to Google Sheet...</span>
+           </div>`
+        : "";
+
+      const waText = encodeURIComponent(
+        `*IPS Monaragala — Class Sheet Confirmation*\n` +
+        `Class: ${batch.label}\n` +
+        `Starting Date: ${batch.startDate}\n` +
+        `Time: ${batch.time}\n` +
+        `Sheet No: #${seatNo} (Row ${record.row})\n` +
+        `Name: ${name}\n` +
+        `WhatsApp: ${whatsappNo}\n` +
+        `Address: ${address}\n` +
+        `Venue: IPS Monaragala, Bibila Road, Hulandawa Junction, Monaragala\n` +
+        `Contact: 055 227 6655 / 071 366 8605`
+      );
+
+      showBookingStatus(
+        `<div class="font-bold text-emerald-300 flex items-center gap-1.5">
+           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+           <span>Sheet #${seatNo} (Row ${record.row}) Reserved for ${escapeHtml(name)}!</span>
+         </div>
+         <p class="text-[11px] text-slate-300">Class: <strong>${batch.label}</strong> (Starts: ${batch.startDate} &bull; ${batch.time})</p>
+         ${syncBadgeHtml}
+         <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-lg text-[11px]">
+           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+           <span>Save / Share Receipt on WhatsApp</span>
+         </a>`,
+        "success"
+      );
+
+      document.getElementById("studentName").value = "";
+      document.getElementById("whatsappNo").value = "";
+      document.getElementById("studentAddress").value = "";
+
+      selectedSeatNumber = null;
+      renderSubBatchPills();
+      refreshAllViews();
+      if (window.lucide) window.lucide.createIcons();
+
+      if (GSHEET_WEBHOOK_URL) {
+        const apiResult = await postToGoogleSheet({ action: "bookSeat", ...record });
+        const noticeEl = document.getElementById("gsheetSyncNotice");
+        if (noticeEl) {
+          if (apiResult && apiResult.status === "success") {
+            noticeEl.className = "text-[11px] text-emerald-300 flex items-center gap-1.5 font-semibold";
+            noticeEl.innerHTML = `<i data-lucide="cloud-check" class="w-3.5 h-3.5"></i><span>Saved live to Google Sheet (${escapeHtml(batch.label)})!</span>`;
+          } else if (apiResult && apiResult.status === "duplicate") {
+            noticeEl.className = "text-[11px] text-amber-300 flex items-center gap-1.5 font-semibold";
+            noticeEl.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>Sheet #${seatNo} was already taken in Google Sheet. Refreshing...</span>`;
+            await syncFromGoogleSheet(false);
+          } else {
+            noticeEl.className = "text-[11px] text-rose-300 flex items-start gap-1.5";
+            noticeEl.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i><span><strong>Sheet Sync Issue:</strong> ${escapeHtml(apiResult && apiResult.message ? apiResult.message : "Could not reach Google Sheet.")}</span>`;
+          }
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+    }
+
+    function showBookingStatus(htmlContent, type) {
+      const box = document.getElementById("bookingStatusBox");
+      box.classList.remove("hidden", "bg-emerald-500/15", "border-emerald-500/40", "bg-rose-500/15", "border-rose-500/40", "text-rose-300");
+      if (type === "success") {
+        box.classList.add("bg-emerald-500/15", "border-emerald-500/40");
+      } else {
+        box.classList.add("bg-rose-500/15", "border-rose-500/40", "text-rose-300");
+      }
+      box.innerHTML = htmlContent;
+    }
+
+    // =========================================================================
+    // ADMIN-ONLY BOOKED STUDENT LIST & ACTIONS
+    // =========================================================================
+    function toggleAdminMode() {
+      if (isAdmin) {
+        isAdmin = false;
+        updateAdminPanel();
+        renderClassroomGrid();
+        if (selectedSeatNumber) inspectSeat(selectedSeatNumber);
+        return;
+      }
+
+      openCustomDialog({
+        title: "Admin Login",
+        message: "Enter Admin PIN to view the Booked Student List.",
+        showInput: true,
+        confirmText: "Unlock Admin",
+        onConfirm: (pinValue) => {
+          if (pinValue === ADMIN_PIN) {
+            isAdmin = true;
+            closeCustomDialog();
+            updateAdminPanel();
+            renderClassroomGrid();
+            if (selectedSeatNumber) inspectSeat(selectedSeatNumber);
+          } else {
+            const err = document.getElementById("dialogErrorText");
+            err.textContent = "Incorrect PIN. Hint: admin123";
+            err.classList.remove("hidden");
+          }
+        }
+      });
+    }
+
+    function updateAdminPanel() {
+      const adminSection = document.getElementById("adminSection");
+      const btnText = document.getElementById("adminBtnText");
+      const lockIcon = document.getElementById("adminLockIcon");
+
+      if (!isAdmin) {
+        adminSection.classList.add("hidden");
+        btnText.textContent = "Admin";
+        lockIcon.setAttribute("data-lucide", "lock");
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      adminSection.classList.remove("hidden");
+      btnText.textContent = "Admin Active";
+      lockIcon.setAttribute("data-lucide", "unlock");
+
+      const batch = getActiveBatch();
+      const batchBookings = allBookings[batch.id] || {};
+      const bookedSeats = Object.keys(batchBookings).map(Number).sort((a, b) => a - b);
+
+      let totalAllBatches = 0;
+      Object.values(allBookings).forEach((bMap) => {
+        totalAllBatches += Object.keys(bMap).length;
+      });
+
+      document.getElementById("manifestBatchTitle").textContent = batch.label;
+      document.getElementById("adminBookedCount").textContent = bookedSeats.length;
+      document.getElementById("adminAvailableCount").textContent = SEATS_PER_CLASS - bookedSeats.length;
+      document.getElementById("adminAllBatchesTotal").textContent = `${totalAllBatches} / ${SEATS_PER_CLASS * 7}`;
+
+      const tbody = document.getElementById("manifestTableBody");
+      tbody.innerHTML = "";
+
+      if (bookedSeats.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-slate-500 text-xs">
+              No students have booked a sheet in <strong>${batch.label}</strong> yet.
+            </td>
+          </tr>
+        `;
+      } else {
+        bookedSeats.forEach((seatNo) => {
+          const item = batchBookings[seatNo];
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-800/40";
+          tr.innerHTML = `
+            <td class="py-2.5 px-3.5 font-mono font-bold text-sky-400">#${seatNo} <span class="text-[10px] text-slate-500">(Row ${item.row || getRowLabelForSeat(seatNo)})</span></td>
+            <td class="py-2.5 px-3.5 font-semibold text-white">${escapeHtml(item.name)}</td>
+            <td class="py-2.5 px-3.5 font-mono text-emerald-300">${escapeHtml(item.whatsappNo)}</td>
+            <td class="py-2.5 px-3.5 text-slate-300">${escapeHtml(item.address)}</td>
+            <td class="py-2.5 px-3.5 text-right">
+              <button type="button" onclick="releaseSeat(${seatNo})"
+                class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 cursor-pointer">
+                Release
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function releaseSeat(seatNo) {
+      openCustomDialog({
+        title: `Release Sheet #${seatNo}?`,
+        message: "This will remove the student's reservation and reopen the sheet.",
+        showInput: false,
+        confirmText: "Release Sheet",
+        onConfirm: async () => {
+          delete allBookings[activeBatchId][seatNo];
+          saveBookings();
+          closeCustomDialog();
+          renderSubBatchPills();
+          refreshAllViews();
+          await postToGoogleSheet({ action: "releaseSeat", batchId: activeBatchId, seatNo });
+        }
+      });
+    }
+
+    function resetCurrentBatchBookings() {
+      const batch = getActiveBatch();
+      openCustomDialog({
+        title: `Clear ${batch.label}?`,
+        message: "This will remove all reservations for this batch and restore all 80 sheets.",
+        showInput: false,
+        confirmText: "Clear Batch",
+        onConfirm: async () => {
+          allBookings[activeBatchId] = {};
+          saveBookings();
+          closeCustomDialog();
+          renderSubBatchPills();
+          refreshAllViews();
+          await postToGoogleSheet({ action: "clearBatch", batchId: activeBatchId });
+        }
+      });
+    }
+
+    function exportBatchCSV() {
+      const batch = getActiveBatch();
+      const batchBookings = allBookings[batch.id] || {};
+      const seats = Object.keys(batchBookings).map(Number).sort((a, b) => a - b);
+
+      const rows = [["Batch", "Starting Date", "Time", "Sheet No", "Row", "Student Name", "Whatsapp No", "Address", "Booked Time"]];
+      seats.forEach((s) => {
+        const b = batchBookings[s];
+        rows.push([
+          batch.label,
+          batch.startDate,
+          batch.time,
+          `#${s}`,
+          b.row || getRowLabelForSeat(s),
+          `"${(b.name || "").replace(/"/g, '""')}"`,
+          `"${(b.whatsappNo || "").replace(/"/g, '""')}"`,
+          `"${(b.address || "").replace(/"/g, '""')}"`,
+          `"${(b.bookedAt || "").replace(/"/g, '""')}"`
+        ]);
+      });
+
+      const csvContent = "data:text/csv;charset=utf-8," + rows.map((r) => r.join(",")).join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `${batch.id}_Booked_Students.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /**
+     * Generates a multi-worksheet Excel (.xls) workbook containing all 7 class tabs
+     * with headers and current bookings, ready to upload to Google Drive -> Google Sheets.
+     */
+    function downloadExcelWorkbookTemplate() {
+      const allBatches = [...CLASS_BATCHES.AAT, ...CLASS_BATCHES.CA];
+      const headers = [
+        "Sheet No",
+        "Row",
+        "Student Name",
+        "Whatsapp No",
+        "Address",
+        "Batch ID",
+        "Class & Day",
+        "Booked Timestamp"
+      ];
+
+      const xmlEscape = (val) =>
+        String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      let worksheetsXml = "";
+
+      allBatches.forEach((batch) => {
+        const tabName = batch.label.replace("—", "-");
+        const batchBookings = allBookings[batch.id] || {};
+        const bookedSeats = Object.keys(batchBookings).map(Number).sort((a, b) => a - b);
+
+        let rowsXml = `
+          <Row ss:Height="24">
+            ${headers
+              .map(
+                (h) =>
+                  `<Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">${xmlEscape(h)}</Data></Cell>`
+              )
+              .join("")}
+          </Row>`;
+
+        bookedSeats.forEach((seatNo) => {
+          const item = batchBookings[seatNo];
+          const cells = [
+            { type: "Number", val: seatNo },
+            { type: "String", val: item.row || getRowLabelForSeat(seatNo) },
+            { type: "String", val: item.name || "" },
+            { type: "String", val: item.whatsappNo || "" },
+            { type: "String", val: item.address || "" },
+            { type: "String", val: batch.id },
+            { type: "String", val: batch.label },
+            { type: "String", val: item.bookedAt || "" }
+          ];
+
+          rowsXml += `
+            <Row>
+              ${cells
+                .map(
+                  (c) =>
+                    `<Cell><Data ss:Type="${c.type}">${xmlEscape(c.val)}</Data></Cell>`
+                )
+                .join("")}
+            </Row>`;
+        });
+
+        worksheetsXml += `
+          <Worksheet ss:Name="${xmlEscape(tabName)}">
+            <Table>
+              <Column ss:Width="75"/>
+              <Column ss:Width="55"/>
+              <Column ss:Width="180"/>
+              <Column ss:Width="120"/>
+              <Column ss:Width="220"/>
+              <Column ss:Width="95"/>
+              <Column ss:Width="160"/>
+              <Column ss:Width="145"/>
+              ${rowsXml}
+            </Table>
+          </Worksheet>`;
+      });
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="HeaderStyle">
+      <Font ss:Bold="1" ss:Color="#38BDF8" ss:Size="11"/>
+      <Interior ss:Color="#0F172A" ss:Pattern="Solid"/>
+      <Alignment ss:Vertical="Center"/>
+    </Style>
+  </Styles>
+  ${worksheetsXml}
+</Workbook>`;
+
+      const blob = new Blob([workbookXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "IPS_Monaragala_AAT_CA_Sheet_Bookings.xls";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // CUSTOM MODAL DIALOG HELPERS
+    // =========================================================================
+    function openCustomDialog({ title, message, showInput, confirmText, onConfirm }) {
+      const modal = document.getElementById("customDialogModal");
+      document.getElementById("dialogTitle").textContent = title;
+      document.getElementById("dialogMessage").textContent = message;
+      document.getElementById("dialogConfirmBtn").textContent = confirmText || "Confirm";
+
+      const inputWrap = document.getElementById("dialogInputWrap");
+      const inputEl = document.getElementById("dialogInput");
+      const errEl = document.getElementById("dialogErrorText");
+      errEl.classList.add("hidden");
+
+      if (showInput) {
+        inputWrap.classList.remove("hidden");
+        inputEl.value = "";
+      } else {
+        inputWrap.classList.add("hidden");
+      }
+
+      const confirmBtn = document.getElementById("dialogConfirmBtn");
+      confirmBtn.onclick = () => onConfirm(inputEl.value);
+
+      inputEl.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          onConfirm(inputEl.value);
+        }
+      };
+
+      modal.classList.remove("hidden");
+      if (showInput) setTimeout(() => inputEl.focus(), 50);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeCustomDialog() {
+      document.getElementById("customDialogModal").classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadBookings();
+      renderSubBatchPills();
+      refreshAllViews();
+      syncFromGoogleSheet(false);
+      setInterval(() => syncFromGoogleSheet(false), 20000);
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
